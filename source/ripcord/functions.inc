@@ -13,6 +13,7 @@ RIP_HOOK(DisClientImpl_VoiceConnTextMessageReceived,   DISCLIENTIMPL_VOICECONNTE
 RIP_HOOK(DisClientImpl_HeartbeatLambdaImpl,            DISCLIENTIMPL_HEARTBEATLAMBDAIMPL,            0xD5820)
 RIP_HOOK(DisVoiceLine_SendVoiceDatagram,               DISVOICELINE_SENDVOICEDATAGRAM,               0xE2750)
 RIP_HOOK(DisVoiceLine_SendSpeakingState,               DISVOICELINE_SENDSPEAKINGSTATE,               0xE21B0)
+RIP_HOOK(DisVoiceLine_StartWorker,                     DISVOICELINE_STARTWORKER,                     0xD1140)
 RIP_HOOK(DisVLWorker_Constructor,                      DISVLWORKER_CONSTRUCTOR,                      0xC9190)
 RIP_HOOK(DisVLWorker_SendEmptyVoicePackets,            DISVLWORKER_SENDEMPTYVOICEPACKETS,            0xCB2E0)
 RIP_HOOK(DisVoiceEncode_CreateEncodingContext,         DISVOICEENCODE_CREATEENCODINGCONTEXT,         0x14A500)

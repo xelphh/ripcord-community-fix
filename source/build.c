@@ -87,6 +87,7 @@ typedef uintptr_t uptr;
 #include "hooks/users.c"
 #include "hooks/guilds.c"
 #include "hooks/erf.c"
+#include "hooks/voice_line.c"
 #include "hooks/sidebar.c"
 #include "hooks/http.c"
 #include "hooks/gateway.c"
