@@ -28,6 +28,10 @@ QT_FN(qt5core,       QDateTime_CurrentMSecsSinceEpoch,  QDATETIME_CURRENTMSECSSI
 QT_FN(qt5core,       QByteArray_Constructor,            QBYTEARRAY_CONSTRUCTOR,            "??0QByteArray@@QEAA@PEBDH@Z")
 QT_FN(qt5core,       QByteArray_Destructor,             QBYTEARRAY_DESTRUCTOR,             "??1QByteArray@@QEAA@XZ")
 QT_FN(qt5core,       QObject_ConnectImpl,               QOBJECT_CONNECTIMPL,               "?connectImpl@QObject@@CA?AVConnection@QMetaObject@@PEBV1@PEAPEAX01PEAVQSlotObjectBase@QtPrivate@@W4ConnectionType@Qt@@PEBHPEBU3@@Z")
+QT_FN(qt5core,       QObject_DeleteLater,               QOBJECT_DELETELATER,               "?deleteLater@QObject@@QEAAXXZ")
+#if BUILD_SCREENSHARE
+QT_FN(qt5core,       QObject_Parent,                    QOBJECT_PARENT,                    "?parent@QObject@@QEBAPEAV1@XZ")
+#endif
 QT_FN(qt5websockets, QWebSocket_SendBinaryMessage,      QWEBSOCKET_SENDBINARYMESSAGE,      "?sendBinaryMessage@QWebSocket@@QEAA_JAEBVQByteArray@@@Z")
 QT_FN(qt5websockets, QWebSocket_SendTextMessage,        QWEBSOCKET_SENDTEXTMESSAGE,        "?sendTextMessage@QWebSocket@@QEAA_JAEBVQString@@@Z")
 QT_FN(qt5websockets, QWebSocket_OpenRequest,            QWEBSOCKET_OPENREQUEST,            "?open@QWebSocket@@QEAAXAEBVQNetworkRequest@@@Z")

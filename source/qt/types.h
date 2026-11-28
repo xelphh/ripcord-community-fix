@@ -109,4 +109,15 @@ static i32 QByteArray_Size(const QByteArray* ba) {
     return ba->d->size;
 }
 
+static u32 QString_Equals(const QString* a, const QString* b) {
+    return a->d->size == b->d->size && memcmp(QTypedArrayData_Data(a->d), QTypedArrayData_Data(b->d), (u64) a->d->size * 2) == 0;
+}
+
+// value is what the QPointer points at, null once cleared
+typedef struct {
+    void* ref_count;
+    void* value;
+} QPointer;
+static_assert(sizeof(QPointer) == 0x10);
+
 #pragma pack(pop)

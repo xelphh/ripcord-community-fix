@@ -61,6 +61,9 @@ __declspec(dllexport) void* qt_plugin_instance(void) {
 
     if (Hook_Init()) {
         Update_StartCheck();
+#if BUILD_SCREENSHARE
+        ss_ui_init();
+#endif
     } else {
         Log_Error("Failed to load hooks.");
     }

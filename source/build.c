@@ -1,3 +1,12 @@
+#ifndef BUILD_SCREENSHARE
+#define BUILD_SCREENSHARE 0
+#endif
+
+#if BUILD_SCREENSHARE
+#define COBJMACROS
+#else
+#define NODRAWTEXT
+#endif
 #define VC_EXTRALEAN
 #define NOATOM
 #define NOHELP
@@ -7,7 +16,6 @@
 #define NOMETAFILE
 #define NOMINMAX
 #define NOKANJI
-#define NODRAWTEXT
 #define NOCOLOR
 #define NOSYSMETRICS
 #define NOMENUS
@@ -25,6 +33,29 @@
 #include <Ntsecapi.h>
 #include <winhttp.h>
 #include <shellapi.h>
+#if BUILD_SCREENSHARE
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <bcrypt.h>
+#include <setupapi.h>
+#include <dwmapi.h>
+#include <wchar.h>
+#include <d3d11.h>
+#include <d3d11_4.h>
+#include <dxgi1_2.h>
+#include <mfapi.h>
+#include <mftransform.h>
+#include <mfidl.h>
+#include <mferror.h>
+#include <strmif.h>
+#include <codecapi.h>
+#include <wmcodecdsp.h>
+#include <oleauto.h>
+#include <timeapi.h>
+#include <mmdeviceapi.h>
+#include <audioclient.h>
+#include <audioclientactivationparams.h>
+#endif
 #include "ext/minhook/src/hde/hde64.c"
 #include "ext/minhook/src/buffer.c"
 #include "ext/minhook/src/hook.c"
@@ -55,6 +86,8 @@ typedef uintptr_t uptr;
 #define ArrayCount(a)         (sizeof(a) / sizeof((a)[0]))
 #define ReadU16BE(a)          ((u16) (((a)[0] << 8) | (a)[1]))
 #define ReadU32BE(a)          (((u32) (a)[0] << 24) | ((u32) (a)[1] << 16) | ((u32) (a)[2] << 8) | (u32) (a)[3])
+#define WriteU16BE(a, v) ((a)[0] = (u8) ((v) >> 8), (a)[1] = (u8) (v))
+#define WriteU32BE(a, v) ((a)[0] = (u8) ((v) >> 24), (a)[1] = (u8) ((v) >> 16), (a)[2] = (u8) ((v) >> 8), (a)[3] = (u8) (v))
 
 #define SUPPORTED_VERSION     "0.4.29"
 
@@ -63,6 +96,8 @@ typedef uintptr_t uptr;
 #define JSMN_STATIC
 #include "ext/jsmn.h"
 #include "string8.c"
+#include "arena.c"
+#include "os.c"
 #include "log.c"
 #include "json.c"
 #include "update.c"
@@ -83,6 +118,17 @@ typedef uintptr_t uptr;
 #include "dave/crypto.c"
 #include "dave/session.c"
 #include "dave/mls.c"
+#if BUILD_SCREENSHARE
+#include "screenshare/types.h"
+#include "screenshare/video.c"
+#include "screenshare/stream.h"
+#include "screenshare/stream_rtp.c"
+#include "screenshare/stream.c"
+#include "screenshare/audio.c"
+#include "screenshare/golive.c"
+#include "screenshare/api.c"
+#endif
+#include "hooks/voice_line.c"
 #include "hooks/network.c"
 #include "hooks/users.c"
 #include "hooks/guilds.c"

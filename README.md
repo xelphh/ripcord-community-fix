@@ -19,6 +19,8 @@ Supports Ripcord 0.4.29 on Windows.
 2. `git submodule update --init --recursive`
 3. Run `build.bat`
 
+Screensharing is off by default. To build it, install Qt 5.9.x (the version Ripcord ships, `msvc2017_64`), set `QT5_DIR` to its folder, e.g. `C:\Qt\5.9.7\msvc2017_64`, and run `build.bat release screenshare`.
+
 ## Credits
 
 [@u130b8](https://github.com/u130b8) for fixing image previews  

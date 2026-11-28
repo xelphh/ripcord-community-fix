@@ -6,6 +6,9 @@ set build_type=debug
 if /i "%~1"=="release" set build_type=release
 set arch=x64
 set build_options=/D_CRT_SECURE_NO_WARNINGS
+set build_screenshare=0
+for %%a in (%*) do if /i "%%~a"=="screenshare" set build_screenshare=1
+set build_options=%build_options% /DBUILD_SCREENSHARE=%build_screenshare%
 
 if /i "%build_type%"=="debug" (
     set CMAKE_CONFIG=Debug
@@ -77,18 +80,30 @@ set common_compile_flags= /utf-8 /TC /Zc:__STDC__ /std:clatest /nologo /Zi /FC /
 
 set compile_flags=%common_compile_flags% %MSVC_RUNTIME%
 
+set screenshare_sources=
+set screenshare_libs=
+if "%build_screenshare%"=="0" goto screenshare_done
+rem The screenshare window uses Qt 5.9, the version Ripcord ships. Point QT5_DIR at the msvc2017_64 folder of a Qt 5.9.x install
+if not defined QT5_DIR (
+    echo ERROR: Set QT5_DIR to your Qt 5.9.x msvc2017_64 folder, for example C:\Qt\5.9.7\msvc2017_64
+    exit /b 1
+)
+set screenshare_sources=/Tp ../source/screenshare/ui.cpp %external_flag% "%QT5_DIR%/include" %external_flag% "%QT5_DIR%/include/QtCore" %external_flag% "%QT5_DIR%/include/QtGui" %external_flag% "%QT5_DIR%/include/QtWidgets"
+set screenshare_libs=Gdi32.lib Bcrypt.lib Setupapi.lib Dwmapi.lib Winmm.lib Ole32.lib Oleaut32.lib D3D11.lib Dxgi.lib Dxguid.lib Mfplat.lib Mfuuid.lib Strmiids.lib Wmcodecdspuuid.lib /LIBPATH:"%QT5_DIR%/lib" Qt5Core.lib Qt5Gui.lib Qt5Widgets.lib
+:screenshare_done
+
 if "%compiler%"=="clang-cl.exe" (
     set compile_flags=%compile_flags% -Wno-missing-braces -Wno-unused-function -Wno-missing-declarations -fdiagnostics-absolute-paths -fuse-ld=lld-link
 ) else (
     set compile_flags=%compile_flags% /experimental:external /external:W0
 )
 
-set common_link_flags=User32.lib Advapi32.lib Shlwapi.lib Crypt32.lib Ws2_32.lib Winhttp.lib Shell32.lib /LIBPATH:"%VCPKG_LIB_DIR%" mlspp.lib tls_syntax.lib bytes.lib hpke.lib libcrypto.lib ../%DAVE_LIB_PATH:\=/% -opt:ref
+set common_link_flags=User32.lib Advapi32.lib Shlwapi.lib Crypt32.lib Ws2_32.lib Winhttp.lib Shell32.lib %screenshare_libs% /LIBPATH:"%VCPKG_LIB_DIR%" mlspp.lib tls_syntax.lib bytes.lib hpke.lib libcrypto.lib ../%DAVE_LIB_PATH:\=/% -opt:ref
 set link_flags=%common_link_flags% %LINK_DEBUG%
 
 if not exist build\platformthemes mkdir build\platformthemes
 pushd build
 
 echo Compiling rcf.dll in %build_type% mode...
-%compiler% %build_options% %compile_flags% ../source/build.c /LD /link %link_flags% /out:platformthemes/rcf.dll
+%compiler% %build_options% %compile_flags% ../source/build.c %screenshare_sources% /LD /link %link_flags% /out:platformthemes/rcf.dll
 popd

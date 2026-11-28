@@ -41,6 +41,8 @@
 #define QJSONDOCUMENT_DESTRUCTOR(name)            void name(QJsonDocument* this)
 #define QBYTEARRAY_TOBASE64(name)                 QByteArray* name(const QByteArray* this, QByteArray* result)
 #define QOBJECT_CONNECTIMPL(name)                 void name(void* retval, const void* sender, void** signal, const void* receiver, void** slot, void* slotObj, i32 connType, const i32* types, const void* senderMeta)
+#define QOBJECT_DELETELATER(name)                 void name(void* this)
+#define QOBJECT_PARENT(name)                      void* name(const void* this)
 
 #define QT_FN(module, name, sig, mangled) \
     typedef sig(name##Type);              \

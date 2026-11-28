@@ -26,6 +26,7 @@
 #define DISCLIENTIMPL_READVOICEDATAPACKET(name)            void name(VoiceDatasAccum* voiceAccum, VoiceEncMode modeSpec, u8* secretKey, u8* data, u64 size)
 #define DISCLIENTIMPL_VOICEENCSTRINGS(name)                VoiceEncStrings* name(void* this)
 #define DISVOICELINE_SENDSPEAKINGSTATE(name)               void name(DisVoiceLine* this, u8 isSpeaking)
+#define DISVOICELINE_STARTWORKER(name)                     void name(DisVoiceLine* this)
 #define DISVOICELINE_SENDVOICEDATAGRAM(name)               void name(DisVoiceLine* this, u8* data, u64 dataSize, u32 timestamp)
 #define DISVLWORKER_CONSTRUCTOR(name)                      DisVLWorker* name(DisVLWorker* this, void* parent)
 #define DISVLWORKER_SENDEMPTYVOICEPACKETS(name)            void name(DisVLWorker** this)

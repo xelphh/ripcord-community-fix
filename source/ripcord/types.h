@@ -248,7 +248,7 @@ static_assert(sizeof(VoiceDatasAccum) == 0x30);
 
 typedef struct {
     u8      _unk[0x10];
-    u8      parentVoiceLine[0x10];
+    QPointer parentVoiceLine;
     void*   webSocket;
     void*   heartbeatTimer;
     u64     connUserId;
@@ -284,6 +284,11 @@ typedef struct {
 } DisVLWorker;
 static_assert(sizeof(DisVLWorker) == 0x100);
 
+enum {
+    DisVoiceLineState_Idle         = 0,
+    DisVoiceLineState_Disconnected = 4,
+};
+
 typedef struct {
     void*        networkThread;
     DisVLWorker* vlWorker;
@@ -307,6 +312,18 @@ typedef struct {
     DisVoiceLinePriv* priv;
 } DisVoiceLine;
 static_assert(sizeof(DisVoiceLine) == 0x18);
+
+// One per Discord account, and the parent QObject of its voice line. Only the members we use are defined
+typedef struct {
+    Pad(0x10);
+    DisSessionWorker* session_worker;
+    Pad(0x88);
+
+    // Null when not in a call
+    DisVoiceLine* voice_line;
+} DisClient;
+static_assert(offsetof(DisClient, session_worker) == 0x10);
+static_assert(offsetof(DisClient, voice_line) == 0xA0);
 
 typedef struct {
     void* opusEncoder;
